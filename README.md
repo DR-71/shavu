@@ -1,36 +1,29 @@
-# SHAVU — Guided Israel Relocation & Home Platform
+# SHAVU — Israel Neighborhood Match Guide (Lean MVP)
 
-**SHAVU** is a buyer-first, inventory-neutral platform helping American and Anglo Jews discover where in Israel fits their life, plan a grounded Pilot Trip, run transparent property checks, and coordinate their own deal team inside a calm, private CRM Deal Room.
+**SHAVU** is Israel's first neutral buyer-advisory service orchestrating a seamless real estate experience from start to finish. This lean MVP focuses purely on **SHAVU's adaptive conversational neighborhood guide**, matching prospective Olim and buyers to their top 1–2 Israeli micro-neighborhoods with a shareable **SHAVU Match Card** and an honest breakdown of **why other popular hubs weren't chosen**.
 
-> **SHAVU is inventory-neutral — never a developer and never representing sellers against you.** Exploring neighborhoods, planning a Pilot Trip, auditing off-platform homes, and opening a private Deal Room are 100% free with zero obligation and zero spam.
-
-**Live Platform:** [shavu-ashy-ten.vercel.app](https://shavu-ashy-ten.vercel.app)
+**Live Site:** [shavu-ashy-ten.vercel.app](https://shavu-ashy-ten.vercel.app)
 
 ---
 
-## Core Principles
+## What's Live in This MVP
 
-- **Life First, Listings Second:** Interactive neighborhood discovery starts with household needs, daily rhythm, commute/work setup, and community preferences — without assumptions about religious observance or budget.
-- **Universal Transparency Audit:** Every home — partner feeds or client-entered off-platform properties — undergoes the same recorded Tabu deed m² vs. marketed m² audit, Ethics Reg. 7 source citation, and warning against binding *Zichron Devarim* agreements before legal review.
-- **Optional Licensed Buyer Desk & Zero Commission Interference:** Choose SHAVU's optional Licensed Buyer Desk (separate written *Hazmana Bichtav*, ₪0 upfront) or bring your own trusted advisors via a **Free Scoped Guest Seat** with ₪0 fee split demanded and private Bank/AML folders redacted.
-- **Bar Sec. 58 Legal Ethics:** Buyer's counsel and independent *Shamai* appraisers owe 100% fiduciary loyalty to the buyer, with ₪0 legal referral kickbacks.
+- **Adaptive 7–9 Question Conversational Flow:** Starts with household chapter, kids' ages/needs, timeline, work rhythm (including US/UK remote hours vs. local commute vs. retiree weekly life), Shabbat & street feel (zero assumptions), Anglo cushion vs. Hebrew balance, practical dealbreakers (in-unit *Mamad*, car-free transit, flat/elevators, pets, humidity, Green Line), a dynamically generated **Honest Trade-Off** tiebreaker, and realistic comfort ranges last.
+- **20 Micro-Neighborhoods Across 4 Launch Hubs:** Jerusalem (6), Beit Shemesh (5), Modi'in (4), and Tel Aviv (5) — plus honest outside-launch callouts (Ra'anana, Haifa, Rehovot, Efrat, Netanya) when warranted.
+- **Shareable SHAVU Match Card:** Editorial photograph, Top 1–2 matches, personalized *"Why Chosen"*, *"The Honest Catch"*, *"Why Other Popular Hubs Weren't Chosen"*, 1-tap **WhatsApp / Social / Referral Link** sharing (`?m=...&r=...`), and client-side **1080×1350 PNG card download**.
+- **Neutral Buyer-Advisory Contact Capture:** Built-in low-pressure advisor & Pilot Trip contact form routed to `/api/lead` (logs immediately to Vercel Function Logs and optionally forwards to `process.env.LEAD_WEBHOOK_URL`).
 
-## User Journey
+## Backups & Full v2 Platform Archive
 
-1. **SHAVU Guide** — Life-first conversational guide matching users to Israeli neighborhoods based on everyday lifestyle and community rhythm.
-2. **Step 1 · Neighborhoods** — Community profiles, transparent religious/secular demographic mix, clinics, schools, and interactive street maps.
-3. **Step 2 · Rent vs. Buy** — Horizon math modeling *Mas Rechisha* brackets (Oleh, Citizen, Foreign Buyer), *Arnona* relief, Bank of Israel LTV rules, and multi-currency FX (`USD`, `CAD`, `GBP`, `AUD`, `ZAR`, `ILS`).
-4. **Step 3 · Inspect Properties** — Partner sale/rental feeds plus mid-journey Bring-Your-Own (BYO) property entry, floorplans, walkthroughs, and Tabu permit audits.
-5. **Step 4 · Your Team** — Assemble independent Anglo-friendly specialists, SHAVU's optional Licensed Buyer Desk, or invite preexisting advisors with zero unsolicited outreach.
-6. **Step 5 · Deal Room & Pilot Trip Planner** — Private CRM workspace uniting shortlisted homes, milestone trackers, role-scoped document vaults, Pilot Trip itinerary & `.ics` exports, settle-in checklists, and specialist threads.
+The complete previous SHAVU v2 multi-step platform (Neighborhood Explorer, Rent vs. Buy Calculator, Property Inspection/BYO Audit, Specialist Team, and CRM Deal Room) is preserved cleanly in Git:
 
-## Project Structure (`DR-71/shavu`)
+- **Git Tag:** `v2-full-platform-backup`
+- **Git Branch:** `backup/v2-full-platform`
+- Earlier snapshots: `v2-pre-hybrid-backup` and `v1-legacy-backup`
 
-- `index.html` — Self-contained single-file web application (HTML, architectural CSS design system, neighborhood/listing models, conversational guide, calculators, Pilot Trip Planner, and CRM Deal Room).
-- `vercel.json` — Static hosting configuration (`cleanUrls: true`) for Vercel deployment.
-- `GEMINI.md` — Always-on workspace rules ensuring **SHAVU** branding and codebase conventions are respected in Antigravity/Gemini sessions.
+## Project Structure
 
-## Deployment & History
-
-- Deployed as a static site on Vercel at [https://shavu-ashy-ten.vercel.app](https://shavu-ashy-ten.vercel.app) directly from `index.html` and `vercel.json`.
-- *Note:* During early prototyping, the platform used the working name *Atlas*. `index.html` preserves a read-only `localStorage` fallback for `atlas_il_v6_account` / `atlas_il_v4_account` solely to migrate existing local browser sessions cleanly to `shavu_il_v6_account`.
+- `index.html` — Self-contained lean questionnaire MVP (HTML, Bauhaus-minimalist CSS design system, embedded real Israel photography, adaptive routing engine, 3-tier scoring model, PNG Match Card renderer, and advisor lead form).
+- `api/lead.js` — Lightweight Vercel Serverless Function for advisor contact submissions (`LEAD_WEBHOOK_URL` optional).
+- `vercel.json` — Vercel static + clean URL configuration.
+- `GEMINI.md` — Always-on workspace & SHAVU brand standards.
